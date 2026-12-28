@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Blue Hour – Nightlight</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #101015;
+      color: #f6f5f8;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    header, footer, label, .name {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+    header, footer {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      width: min(94%, 960px);
+      margin: auto;
+      padding: 14px 5px;
+    }
+    header { border-bottom: 1px solid #323239 }
+    .name { font-weight: 750; letter-spacing: -.03em; font-size: 19px }
+    .name svg { color: #ff588b }
+    label { cursor: pointer; min-height: 44px; font-size: 14px; font-weight: 600 }
+    input {
+      appearance: none;
+      margin: 0;
+      width: 44px;
+      height: 26px;
+      background: #555560;
+      border-radius: 20px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    input:checked { background: #d90050 }
+    input:focus-visible { outline: 2px solid white; outline-offset: 4px }
+    input::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: white;
+    }
+    input:checked::before { transform: translateX(18px) }
+    output { width: 2em; color: #d0cfd6; font-weight: 400 }
+    main { width: min(88%, 610px); margin: clamp(32px, 8vh, 86px) auto }
+    h1 { font: 400 clamp(36px, 7vw, 66px)/1.08 Georgia, serif; letter-spacing: -.045em; margin: 0 0 20px }
+    p { color: #cdccd5; font-size: clamp(16px, 2.3vw, 19px); margin: 0 0 1em }
+    footer { border-top: 1px solid #323239; font-size: 13px; color: #aaa9b6 }
+    @media (max-width: 380px) {
+      .name { font-size: 16px; gap: 5px }
+      label { font-size: 12px; gap: 6px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.5 14A10 10 0 0 1 10 2.5 10 10 0 1 0 21.5 14Z"/>
+      </svg>
+      Nightlight
+    </div>
+    <label>
+      Share button
+      <input id="toggle" type="checkbox" role="switch" aria-label="Share button" aria-controls="share" checked>
+      <output id="status" for="toggle">On</output>
+    </label>
+  </header>
+
+  <main>
+    <article>
+      <h1>The Blue Hour</h1>
+      <p>The first lights come on along the harbor. For a few minutes, the sky is still bright enough to make out the silhouettes of the boats in the water.</p>
+      <p>Take a photo now and you can capture the deep blue of twilight and the warm streaks of light between the piers in a single frame.</p>
+
+      <div id="share">
+        <script src="./shareprism.js"></script>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Nightlight</span>
+    <span>Notes on photography</span>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("toggle");
+    const section = document.getElementById("share");
+    const indicator = document.getElementById("status");
+
+    function update() {
+      section.hidden = !toggle.checked;
+      indicator.value = toggle.checked ? "On" : "Off";
+    }
+
+    toggle.addEventListener("change", update);
+    update();
+  </script>
+</body>
+</html>
