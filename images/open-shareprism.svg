@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="44" viewBox="0 0 216 44" role="img" aria-labelledby="title">
+  <title id="title">Open SharePrism</title>
+  <rect x=".5" y=".5" width="215" height="43" rx="9" fill="#117457" stroke="#279b78"/>
+  <g fill="#fff">
+    <circle cx="18" cy="22" r="3.6"/><circle cx="30" cy="15" r="3.6"/><circle cx="30" cy="29" r="3.6"/>
+    <path d="M30 15 18 22 30 29" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <text x="45" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Open SharePrism</text>
+  </g>
+  <path d="M187 27 197 17m-9 0h9v9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
