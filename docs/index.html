@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="application-version" content="1.14.0">
+<title>SharePrism Studio – Share button builder</title>
+<link rel="stylesheet" href="./shareprism-studio.css">
+</head>
+<body>
+<a class="skip" href="#settings">Skip to settings</a>
+<header><div class="top">
+  <h1><i data-svg="share-2"></i><span>SharePrism<span class="brandSuffix"> Studio</span></span></h1>
+  <button id="openLibrary" aria-haspopup="dialog" aria-controls="library">
+    <i data-svg="folders"></i><span class="libraryLabel">Templates<span id="draftStatus" role="status">Autosave off</span></span><span id="templateStatus" hidden></span><i data-svg="chevron-down"></i>
+  </button>
+  <div class="utilities">
+    <button id="help" aria-label="Guide and FAQ" title="Guide and FAQ" aria-haspopup="dialog" aria-controls="guide"><i data-svg="circle-help"></i></button>
+    <button id="appearance" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><i data-svg="moon"></i></button>
+  </div>
+  <div class="actions">
+    <button id="load" title="Load a JavaScript file created in SharePrism Studio" aria-label="Import file"><i data-svg="file-up"></i><span>Import</span></button>
+    <input id="file" type="file" hidden accept=".js">
+    <button id="reset" aria-haspopup="dialog" aria-controls="resetDialog" title="Reset" aria-label="Reset"><i data-svg="rotate-ccw"></i><span>Reset</span></button>
+    <button id="viewJS" title="View JS" aria-label="View JS" aria-haspopup="dialog" aria-controls="sourceDialog"><i data-svg="code-xml"></i><span>View JS</span></button>
+    <button id="copyEmbed" title="Copy embed code"><i data-svg="copy"></i><span>Copy embed code</span><span>Copy tag</span></button>
+    <button id="download" class="primary"><i data-svg="download"></i>Download <span data-export-name>shareprism.js</span></button>
+  </div>
+</div></header>
+<main>
+<section id="settings" tabindex="-1" class="panel edit" aria-label="Settings">
+  <nav aria-label="Sections">
+    <button data-tab="services" aria-pressed="true"><i data-svg="layers"></i>Services</button>
+    <button data-tab="button" aria-pressed="false"><i data-svg="mouse-pointer-2"></i>Button</button>
+    <button data-tab="dialog" aria-pressed="false"><i data-svg="message-circle"></i>Dialog</button>
+    <button data-tab="privacy" aria-pressed="false"><i data-svg="shield-check"></i>Privacy</button>
+  </nav>
+  <div id="services" class="pane">
+    <div class="row servicesTop"><h2>Services</h2><span id="count"></span>
+      <button id="addService" type="button"><i data-svg="plus"></i>Add service</button>
+    </div>
+    <p>Drag services or use the arrows to move them earlier or later. Disabled custom services stay in Studio and are excluded from shareprism.js.</p>
+    <div id="list"></div>
+    <div class="extraActions">
+      <label><i data-svg="forward"></i>Direct link<input type="checkbox" role="switch" id="showCopy"></label>
+      <label><i data-svg="ellipsis"></i>More options<input type="checkbox" role="switch" id="showNative"></label>
+    </div>
+  </div>
+  <div id="button" class="pane" hidden>
+    <h2>Button</h2>
+    <div class="fields">
+      <label class="wide">Button text<textarea id="title" rows="1" maxlength="60" required aria-describedby="breakHint"></textarea></label>
+      <small id="breakHint" class="wide">Press ⌘ Enter or Ctrl Enter to expand either text field and insert a line break.</small>
+      <label class="wide">Subtitle<select id="subMode"><option value="auto">Automatic</option><option value="custom">Custom text</option><option value="none">Hidden</option></select></label>
+      <label class="wide" hidden id="customSub">Custom text<textarea id="sub" rows="1" maxlength="100" aria-describedby="breakHint"></textarea></label>
+      <label class="wide">Theme<select id="buttonTheme"><option value="dark">Dark</option><option value="light">Light</option><option value="both">Both</option></select></label>
+      <div id="buttonVariants" class="wide" hidden>
+        <div class="modes" role="group" aria-label="Edit and preview button theme">
+          <button id="editButtonDark" type="button"><i data-svg="moon"></i>Dark</button>
+          <button id="editButtonLight" type="button"><i data-svg="sun"></i>Light</button>
+          <button id="copyButtonTheme" class="copySettings" type="button"><i aria-hidden="true"></i><span>Copy to Light</span></button>
+        </div>
+        <small>Style each version separately. Both follow your site’s theme. The button text and subtitle stay the same.</small>
+      </div>
+      <div class="wide fieldGroup"><strong id="buttonAppearanceHeading">Appearance</strong><button type="button" id="resetButtonColors">Reset colors</button></div>
+      <label class="wide">Icon<select id="icon"><option>⚡</option><option>🔗</option><option>📣</option><option>↗</option><option>➜</option><option value="custom">Custom image</option><option value="">No icon</option></select></label>
+      <div class="wide uploadIcon">
+        <input type="hidden" id="buttonImage"><input type="file" id="iconFile" hidden accept=".svg,.png,.jpg,.jpeg,.webp">
+        <span id="iconSample" hidden></span><button type="button" id="uploadIcon"><i data-svg="file-up"></i>Upload icon</button>
+        <button type="button" id="removeIcon" hidden>Remove</button>
+        <small>SVG, PNG, JPG or WebP</small>
+      </div>
+      <label>Style<select id="style"><option value="neon">Glowing border</option><option value="line">Solid border</option><option value="solid">No border</option></select></label>
+      <label>Size<select id="size"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
+      <label class="color">Background<input id="fill" type="color"></label>
+      <label class="color">Text<input id="ink" type="color"></label>
+      <label class="color">Accent<input id="accent" type="color"></label>
+      <label class="color" id="secondLabel">Gradient<input id="second" type="color"></label>
+      <label class="color">Border color<input id="outline" type="color"></label>
+      <label class="wide toggle" id="animLabel">Animate border<input type="checkbox" role="switch" id="animate"></label>
+      <label>Button shadow<select id="buttonShadow"><option value="none">None</option><option value="soft">Soft</option><option value="medium">Medium</option><option value="strong">Strong</option></select></label>
+      <label>On hover<select id="hover"><option value="none">None</option><option value="scale">Scale up</option><option value="shadow">Shadow</option><option value="lift">Scale + shadow</option><option value="glow">Glow on hover only</option></select></label>
+      <label class="wide"><span>Maximum width <output for="width" id="widthOut"></output></span><input id="width" type="range" min="180" max="600" step="10"></label>
+      <label class="wide"><span>Corner radius <output for="radius" id="radiusOut"></output></span><input id="radius" type="range" min="0" max="44"></label>
+      <label class="wide">Alignment<select id="align"><option value="flex-start">Left</option><option value="center">Center</option><option value="flex-end">Right</option></select></label>
+    </div>
+  </div>
+  <div id="dialog" class="pane" hidden>
+    <h2>Dialog</h2>
+    <div class="fields">
+      <label class="wide">Widget language<select id="lang"><option value="en">English</option><option value="de">German</option><option value="pt">Portuguese</option></select><small>Changes the default button and dialog labels. Your custom text stays the same.</small></label>
+      <label class="wide">Heading<input id="heading" maxlength="55" placeholder="Share via"></label>
+      <label class="wide">Theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="both">Both</option></select></label>
+      <div id="variants" class="wide" hidden>
+        <div class="modes" role="group" aria-label="Edit and preview dialog theme">
+          <button id="editDark" type="button"><i data-svg="moon"></i>Dark</button>
+          <button id="editLight" type="button"><i data-svg="sun"></i>Light</button>
+          <button id="copyDialogTheme" class="copySettings" type="button"><i aria-hidden="true"></i><span>Copy to Light</span></button>
+        </div>
+        <small>Edit each appearance separately. Both are exported. The dialog follows your site’s theme or the visitor’s system setting.</small>
+      </div>
+      <div class="wide fieldGroup"><strong id="appearanceHeading">Appearance</strong><button type="button" id="resetColors">Reset colors</button></div>
+      <label class="wide">Icon colors<select id="iconMode"><option value="brand">Brand colors</option><option value="mono">Black or white</option><option value="white">Pure white</option><option value="black">Pure black</option><option value="gray">Grayscale</option></select></label>
+      <label class="color">Dialog<input id="surface" type="color"></label>
+      <label class="color">Buttons<input id="tile" type="color"></label>
+      <label class="color">Border<input id="line" type="color"></label>
+      <label>Border width<select id="stroke"><option value="0">None</option><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option></select></label>
+      <label class="wide">Dialog shadow<select id="modalShadow"><option value="none">None</option><option value="soft">Soft</option><option value="medium">Medium</option><option value="strong">Strong</option></select></label>
+      <div class="wide fieldGroup"><strong>Layout</strong><button id="previewLayout" type="button" aria-controls="livePreview">Live preview <i data-svg="arrow-up"></i></button></div>
+      <div class="wide modes layoutDevice" role="group" aria-label="Button layout">
+        <button id="layoutDesktop" type="button" aria-pressed="true" aria-label="Desktop layout"><i data-svg="monitor"></i>Desktop</button>
+        <button id="layoutMobile" type="button" aria-pressed="false" aria-label="Mobile layout"><i data-svg="smartphone"></i>Mobile</button>
+        <button id="copyLayout" class="copySettings" type="button"><i aria-hidden="true"></i><span>Copy to Mobile</span></button>
+      </div>
+      <label>Icon size<select id="iconSize"><option value="16">16 × 16 px</option><option value="20">20 × 20 px</option><option value="24">24 × 24 px</option></select></label>
+      <label>Button labels<select id="labels"><option value="auto">Automatic</option><option value="show">Always show</option><option value="hide">Icons only</option></select></label>
+      <label class="direction">Direction<select id="layout"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label>
+      <label>Max buttons per row<input id="perRow" type="number" inputmode="numeric" min="1" step="1" aria-describedby="flowHint"></label>
+      <label hidden>Max buttons per column<input id="perColumn" type="number" inputmode="numeric" min="1" step="1" aria-describedby="flowHint"></label>
+      <small class="wide" id="flowHint">Buttons wrap to fit the available width.</small>
+      <label class="wide toggle">Direct link<input role="switch" type="checkbox" id="copy"></label>
+      <label id="copyLabel" class="wide">Copy button text<input id="copyText" maxlength="45"></label>
+      <label class="wide toggle">More options<input role="switch" type="checkbox" id="native"></label>
+      <small class="wide">Opens the device’s share menu. The preview shows this button when enabled. On your site it appears only in supported browsers.</small>
+    </div>
+  </div>
+  <div id="privacy" class="pane" hidden>
+    <h2>Shared URL</h2>
+    <p>Choose what to leave out of shared and copied links. These choices are saved in the current template.</p>
+    <div class="privacyOptions">
+      <div class="filterRow">
+        <div><div class="filterName">
+          <label for="stripTracking">Tracking parameters</label>
+          <button type="button" class="filterHelp" aria-label="About tracking parameters" aria-describedby="stripTrackingTip"><i data-svg="info"></i></button>
+        </div><small id="stripTrackingHint">Remove UTM tags and common click IDs.</small></div>
+        <input id="stripTracking" type="checkbox" role="switch" aria-describedby="stripTrackingHint">
+      </div>
+      <div class="filterRow">
+        <div><div class="filterName">
+          <label for="stripSensitive">Common sensitive parameters</label>
+          <button type="button" class="filterHelp" aria-label="About common sensitive parameters" aria-describedby="stripSensitiveTip"><i data-svg="info"></i></button>
+        </div><small id="stripSensitiveHint">Remove known names like token, email and code.</small></div>
+        <input id="stripSensitive" type="checkbox" role="switch" aria-describedby="stripSensitiveHint">
+      </div>
+      <div class="filterRow">
+        <div><div class="filterName">
+          <label for="stripQuery">All query parameters</label>
+          <button type="button" class="filterHelp" aria-label="About all query parameters" aria-describedby="stripQueryTip"><i data-svg="info"></i></button>
+        </div><small id="stripQueryHint">Remove everything from ? up to the #, if present.</small></div>
+        <input id="stripQuery" type="checkbox" role="switch" aria-describedby="stripQueryHint">
+      </div>
+      <div class="filterRow">
+        <div><div class="filterName">
+          <label for="stripHash">URL fragment</label>
+          <button type="button" class="filterHelp" aria-label="About url fragment" aria-describedby="stripHashTip"><i data-svg="info"></i></button>
+        </div><small id="stripHashHint">Remove the # and everything after it.</small></div>
+        <input id="stripHash" type="checkbox" role="switch" aria-describedby="stripHashHint">
+      </div>
+    </div>
+    <div class="linkExample"><strong>Example shared URL</strong><output id="safeExample" aria-live="polite"></output></div>
+    <p>The page title and path stay unchanged. Only share public pages.</p>
+    <h2 class="storageTitle">Browser storage</h2>
+    <div class="privacyOptions">
+      <label><span>Autosave this draft<small>Applies to this browser. Turning this off removes the saved draft and keeps your templates.</small></span><input id="autosave" type="checkbox" role="switch"></label>
+    </div>
+    <p>Named templates are saved when you choose Save. Back them up in Templates before clearing data. Clearing also resets the editor theme.</p>
+    <button id="clearStudio" class="danger" type="button"><i data-svg="trash-2"></i>Clear all Studio data</button>
+  </div>
+  <button id="jump">Go to live preview <i data-svg="arrow-up"></i></button>
+</section>
+<div class="right">
+  <section class="panel preview" id="livePreview" aria-labelledby="previewTitle" tabindex="-1">
+    <div class="row">
+      <h2 id="previewTitle">Live preview</h2>
+      <div class="modes">
+        <button id="flip" aria-label="Show button">Show button</button>
+        <button id="desktop" aria-label="Desktop" title="Desktop" aria-pressed="true"><i data-svg="monitor"></i></button>
+        <button id="phone" aria-label="Mobile" title="Mobile" aria-pressed="false"><i data-svg="smartphone"></i></button>
+      </div>
+    </div>
+    <div class="stage"><iframe id="frame" title="Share button preview" src="about:blank"></iframe></div>
+    <button type="button" id="backLayout" hidden>Back to layout <i data-svg="arrow-down"></i></button>
+  </section>
+  <section class="panel embed">
+    <h2>Embed</h2>
+    <div class="snippet"><code id="tag">&lt;script src="./shareprism.js" defer&gt;&lt;/script&gt;</code>
+    <button id="copyTag" class="primary"><i data-svg="copy"></i>Copy tag</button></div>
+    <p>Save <b data-export-name>shareprism.js</b> next to your HTML file and paste this code where you want the button to appear.</p>
+    <div class="exportRow">
+      <div id="outputSettings">
+        <label class="compactOption" title="Shorten variable names and compress styles, markup and logos. Includes a built-in fallback for browsers without DecompressionStream.">
+          <input id="minify" type="checkbox" role="switch">Minify JS
+        </label>
+        <label class="compactOption" title="Shorten local names and compact settings when minified.">
+          <input id="obfuscate" type="checkbox" role="switch">Obfuscate JS
+        </label>
+      </div>
+      <button id="showSource" aria-haspopup="dialog" aria-controls="sourceDialog"><i data-svg="code-xml"></i>View JS</button>
+    </div>
+    <p id="compactInfo" hidden>Obfuscation shortens local names. With Minify JS on, it also replaces setting names with positions. You can still import the file.</p>
+  </section>
+</div>
+</main>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription">
+  <h2 id="resetTitle">Reset settings?</h2>
+  <p id="resetDescription">Your current changes will be replaced with the default settings. Saved templates will stay in your library.</p>
+  <form method="dialog">
+    <button value="cancel" autofocus>Cancel</button>
+    <button value="reset" id="confirmReset" class="primary"><i data-svg="rotate-ccw"></i>Reset settings</button>
+  </form>
+</dialog>
+<footer>
+  <span>SharePrism Studio v1.14.0</span>
+  <button id="guideLink">Guide &amp; FAQ</button>
+  <button id="changesLink">What’s new</button>
+</footer>
+<dialog id="guide" aria-labelledby="guideHeading">
+  <div class="guideHead">
+    <div><h2 id="guideHeading">SharePrism Studio guide</h2><p>Studio v1.14.0 · shareprism.js v1.12.0</p></div>
+    <button id="closeGuide" autofocus aria-label="Close guide"><i data-svg="x"></i></button>
+  </div>
+  <div class="guideBody">
+    <h3>Install your share button</h3>
+    <ol>
+      <li>Choose services and use the arrows to set their order. Customize the button, dialog and privacy options.</li>
+      <li>Download <strong data-export-name>shareprism.js</strong> and upload it next to your HTML page.</li>
+      <li>Choose Copy embed code, then paste this tag in the page body where you want the button. Adjust the path if you use a different folder.
+        <code>&lt;script src="./<span data-export-name>shareprism.js</span>" defer&gt;&lt;/script&gt;</code></li>
+      <li>Open your published page. Test the title, link and layout on a phone and a desktop.</li>
+    </ol>
+    <h3>Frequently asked questions</h3>
+    <details><summary>What does the button share?</summary>
+      <p>It reads the current page address and title. Privacy filters can remove parameters and fragments. Some services build their own preview from page metadata.</p></details>
+    <details><summary>How can I edit an existing button?</summary>
+      <p>Import the exported script, edit the settings and replace the file on your site. Copy the new tag if the filename changes. Keep a backup. Existing installations never update automatically.</p></details>
+    <details><summary>Where are my templates?</summary>
+      <p>Templates stay in this browser on this site. Use Templates → Back up all and Restore backup to move them. The public file omits disabled custom services.</p></details>
+    <details><summary>Why is More options missing?</summary>
+      <p>It appears when the browser supports native sharing. Test it on an HTTPS page. The preview simulates this feature.</p></details>
+    <details><summary>Does dark mode change my widget?</summary>
+      <p>Use the header switch to change the editor. Button → Theme and Dialog → Theme each default to Both. Edit the Dark and Light appearances separately, or choose a fixed theme for either component. The button shares its text and subtitle across appearances. Its icon, colors, border, effects, size and alignment can differ. The dialog shares its services and layout.</p>
+      <p>Each adaptive component checks the nearest page element with <code>data-theme="dark"</code> or <code>data-theme="light"</code>, a Bootstrap theme, or a dark or light class. A single CSS color scheme also works. Otherwise it follows the system setting. If your site uses a custom switch, update <code>document.documentElement.dataset.theme</code> to match it. Clear Studio data resets the editor to the system appearance.</p></details>
+    <details><summary>Can I recover a minified file?</summary>
+      <p>Yes. Both compression and obfuscation preserve the settings for import. Keep secrets out of the public script and use only HTTPS addresses for custom services.</p></details>
+    <details id="changes"><summary>What’s new in v1.14.0</summary>
+      <p>SharePrism Studio now exports shareprism.js or shareprism.min.js. Copy embed code always matches the selected file.</p>
+      <p>Copy the embed code next to Download. Templates shows whether your draft is saved. Turn on Autosave this draft under Privacy to keep edits in this browser. Use Update to change a saved template.</p>
+      <p>Studio starts on Mobile below 768 px. On small screens, use Live preview in Layout and Back to layout to return. The service arrows move one place earlier or later in reading order.</p>
+      <p>Under Dialog → Layout, select Desktop or Mobile and choose Copy to Mobile or Copy to Desktop. This copies the icon size, label visibility, direction and both row and column limits. The preview switches to the destination and adapts to the available space. Use Undo copy before changing the layout to restore its previous settings.</p>
+      <p>In Button or Dialog, choose Both, select the appearance you want to reuse and choose Copy to Light or Copy to Dark. The preview switches to the destination. Use Undo copy before editing to restore the previous appearance.</p>
+      <p>Light mode pairs white panels with green accents. The sun switches to light mode, and the moon switches to dark mode. Service logos retain their white details on dark buttons.</p>
+      <p>Slack now uses a single button. It copies the title and link and opens Slack, where you can paste the message.</p>
+      <p>Upload a button icon, insert line breaks and choose hover effects and shadows in Button. Under Dialog, choose colors, borders and icon styles. Automatic labels disappear when the buttons get narrow. Icon-only links still have accessible names.</p>
+      <p>New configurations remove common tracking tags by default. In Privacy, hover over or tap an info icon to see an example for each filter. Existing templates keep their settings.</p>
+      <p>All dropdown menus follow the Studio theme. Glowing border fills the entire outline with a gradient. Choose Solid border for a separate border color, or No border for a plain button. Leave Heading empty to hide the dialog title.</p>
+      <p>Under Dialog, choose Desktop or Mobile to set icon size, button labels, direction and the maximum buttons per row or column separately. Mobile applies below 768 px, Desktop from 768 px. On narrow screens, rows and columns wrap automatically. Direct link fills the next available slot before More options. The latter only appears on supported devices.</p>
+      <p>Earlier scripts and template backups still import. Use Copy embed code after switching between regular and minified downloads.</p></details>
+  </div>
+</dialog>
+
+<div class="srOnly" id="moveStatus" role="status"></div>
+<dialog id="sourceDialog" aria-labelledby="sourceTitle">
+  <div class="row">
+    <h2 id="sourceTitle"><i data-svg="file-code-2"></i><span data-export-name>shareprism.js</span></h2>
+    <span id="widgetVersion">v1.12.0</span>
+    <span id="sourceSize" aria-live="polite"></span>
+    <button id="closeSource" aria-label="Close JavaScript preview" autofocus><i data-svg="x"></i></button>
+  </div>
+  <div id="sourceOptions"></div>
+  <textarea id="sourceCode" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Generated JavaScript"></textarea>
+  <div class="sourceFoot">
+    <span id="copyStatus" role="status"></span>
+    <button id="saveSource"><i data-svg="download"></i>Download</button>
+    <button id="copyJS" class="primary"><i data-svg="copy"></i>Copy JS</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="library" aria-labelledby="libraryTitle">
+  <div class="row">
+    <h2 id="libraryTitle">Templates</h2>
+    <button id="closeLibrary" class="libIcon" aria-label="Close templates"><i data-svg="x"></i></button>
+  </div>
+  <p>Templates are saved in this browser. You can restore a backup on another device.</p>
+  <div id="activeCard" hidden>
+    <div><small>Editing</small><strong id="activeName"></strong></div>
+    <button id="updateTemplate"><i data-svg="save"></i>Update</button>
+  </div>
+  <form id="templateForm" novalidate>
+    <label for="templateName" id="templateLabel">Save current settings as a template</label>
+    <div class="templateEntry">
+      <input id="templateName" placeholder="e.g. Travel blog" autocomplete="off" maxlength="80" required>
+      <button class="primary" id="saveTemplate">Save</button>
+      <button type="button" class="libIcon" id="cancelNaming" hidden aria-label="Cancel" title="Cancel"><i data-svg="x"></i></button>
+    </div>
+  </form>
+  <div id="libNotice" role="status" hidden></div>
+  <div class="row libraryHead"><h3>Saved templates</h3><span id="libCount"></span></div>
+  <div id="templateList"></div>
+  <div class="libraryFoot">
+    <button id="backup"><i data-svg="download"></i>Back up all</button>
+    <button id="restore"><i data-svg="file-up"></i>Restore backup</button>
+    <input id="backupFile" type="file" accept=".json,application/json" hidden>
+  </div>
+</dialog>
+<dialog id="serviceEditor" aria-labelledby="editorTitle">
+  <form id="serviceForm" novalidate>
+    <div class="row">
+      <h2 id="editorTitle">Add a custom service</h2>
+      <button type="button" class="plain" id="cancelX" aria-label="Close"><i data-svg="x"></i></button>
+    </div>
+    <div class="identity">
+      <label>Name<input id="serviceName" maxlength="48" placeholder="My service" required autocomplete="off"></label>
+      <div>
+        <label for="serviceColor">Color</label>
+        <div class="colorPair"><input id="serviceColor" type="color" value="#355bff"><input aria-label="Hex color" id="serviceHex" value="#355bff" maxlength="7" spellcheck="false"></div>
+      </div>
+    </div>
+    <div class="row">
+      <label for="svgCode">SVG logo</label>
+      <input id="logoFile" type="file" accept=".svg,image/svg+xml" hidden>
+      <button type="button" id="uploadSvg" class="plain"><i data-svg="upload"></i>Upload SVG</button>
+    </div>
+    <textarea id="svgCode" aria-describedby="svgHint" rows="3" placeholder='Paste SVG code here or upload an .svg file' required spellcheck="false"></textarea>
+    <div class="fieldHint" id="svgHint">Use a static SVG with shapes and presentation attributes. No scripts, embedded images or stylesheets. Use <b>currentColor</b> for the selected color.</div>
+    <div class="row urlRow"><label for="shareTemplate">Share URL (HTTPS)</label>
+      <div class="tokens">
+        <button type="button" data-token="{url}" title="Insert page URL">{url}</button>
+        <button type="button" data-token="{title}" title="Insert page title">{title}</button>
+      </div>
+    </div>
+    <textarea id="shareTemplate" required rows="2" maxlength="4096" spellcheck="false" placeholder="https://example.org/share?url={url}&amp;title={title}"></textarea>
+    <div class="fieldHint">Use <b>{url}</b> for the current page address. Add <b>{title}</b> to include the page title. Both values are URL-encoded. This address is public. Never include secret keys.</div>
+    <div class="sample">
+      <div id="serviceSample"><span id="sampleIcon"></span><span id="sampleName"></span></div>
+      <div id="sampleURL"></div>
+    </div>
+    <p id="formError" role="alert" hidden></p>
+    <div class="formActions">
+      <button type="button" class="plain danger" id="removeService"><i data-svg="trash-2"></i>Delete</button>
+      <button type="button" id="cancelEdit">Cancel</button>
+      <button type="submit" class="primary" id="saveService">Add</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="inspect" aria-labelledby="inspectHeading">
+  <h2 id="inspectHeading">Link preview</h2>
+  <p>This preview uses a sample address. On your website, the link uses the current page URL and title.</p>
+  <code id="url"></code>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<div class="filterTip" id="stripTrackingTip" role="tooltip" hidden>
+  <strong>Tracking parameters</strong>
+  <p>A reader opens a link from a newsletter, then shares the article on Facebook. The newsletter added the tracking tag. With this filter on, shareprism.js removes it from the link sent to Facebook. The address bar stays the same.</p>
+  <dl><dt>Before · Address bar</dt><dd><code>example.org/news?utm_source=newsletter</code></dd>
+      <dt>After · Shared link</dt><dd><code></code></dd></dl>
+</div>
+<div class="filterTip" id="stripSensitiveTip" role="tooltip" hidden>
+  <strong>Common sensitive parameters</strong>
+  <p>An invitation link may contain a private access code. This filter removes fields with known names such as token or email. It can miss other names, and a link that needs the code may stop working.</p>
+  <dl><dt>Before · Address bar</dt><dd><code>example.org/post?id=42&amp;token=abc</code></dd>
+      <dt>After · Shared link</dt><dd><code></code></dd></dl>
+</div>
+<div class="filterTip" id="stripQueryTip" role="tooltip" hidden>
+  <strong>All query parameters</strong>
+  <p>A site may use id to find an article and lang to choose its language. This removes both, even if the site needs them. The reader might land on a different page. This setting includes both filters above.</p>
+  <dl><dt>Before · Address bar</dt><dd><code>example.org/post?id=42&amp;lang=en#intro</code></dd>
+      <dt>After · Shared link</dt><dd><code></code></dd></dl>
+</div>
+<div class="filterTip" id="stripHashTip" role="tooltip" hidden>
+  <strong>URL fragment</strong>
+  <p>A reader shares a link to the introduction. Removing #intro usually opens the page at the top. Some sites use the part after # to choose a page, so the link may open a different view.</p>
+  <dl><dt>Before · Address bar</dt><dd><code>example.org/post?id=42#intro</code></dd>
+      <dt>After · Shared link</dt><dd><code></code></dd></dl>
+</div>
+<script src="./shareprism-studio.js" defer></script>
+</body></html>
